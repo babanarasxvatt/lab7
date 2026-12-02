@@ -1,0 +1,317 @@
+/* Стили посадочной страницы «Тёплый хлеб».
+
+   Палитра (подобрана в Coolors: пастель + тёплый акцент).
+   Цвета записаны в переменные, чтобы менять их в одном месте. */
+:root {
+  --cream: #f4e3b2;   /* кремовый — шапка и подвал */
+  --blue: #cfe3ea;    /* голубой — большие плитки */
+  --green: #c9dcb3;   /* салатовый — малые плитки */
+  --brown: #6b4f2c;   /* коричневый — заголовки */
+  --accent: #e07a3f;  /* терракотовый — кнопки, иконки, цены */
+  --text: #3b2a17;    /* тёмно-коричневый — основной текст */
+}
+
+
+/* ===== Общие правила ===== */
+
+* {
+  box-sizing: border-box;   /* ширина элемента включает padding и рамку */
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: #fffdf8;
+}
+
+h1,
+h2 {
+  margin: 0 0 10px;
+  font-family: "Lora", Georgia, serif;
+  color: var(--brown);
+}
+
+h1 { font-size: 32px; }
+h2 { font-size: 20px; }
+
+p { margin: 0 0 10px; }
+
+img {
+  display: block;
+  max-width: 100%;   /* картинка не вылезает за свой блок */
+  height: auto;
+}
+
+/* Контейнер: ограничивает ширину и ставит содержимое по центру */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Кнопка */
+.btn {
+  display: inline-block;
+  padding: 10px 24px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+.btn:hover {
+  background: var(--brown);
+}
+
+/* Цена */
+.price {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+
+/* ===== Шапка: логотип слева, меню справа ===== */
+
+.header {
+  position: sticky;   /* шапка «прилипает» к верху при прокрутке */
+  top: 0;
+  z-index: 10;        /* и остаётся поверх плиток */
+  background: var(--cream);
+}
+
+.header__inner {
+  display: flex;
+  justify-content: space-between;   /* логотип — влево, меню — вправо */
+  align-items: center;
+  flex-wrap: wrap;                  /* на телефоне меню переносится вниз */
+  min-height: 70px;
+}
+
+.logo {
+  font-family: "Lora", Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--brown);
+  text-decoration: none;
+}
+
+.logo i {
+  color: var(--accent);
+}
+
+.nav__list {
+  display: flex;      /* пункты меню в строку */
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;   /* без точек у списка */
+}
+
+.nav__list a {
+  color: var(--text);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.nav__list a:hover {
+  color: var(--accent);
+}
+
+/* Кнопка-«бургер»: на компьютере её не видно */
+.nav__toggle {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--brown);
+  cursor: pointer;
+}
+
+
+/* ===== Мозаика из плиток (прототип варианта 28) =====
+   Сетка из 3 колонок. В grid-template-areas «рисуем» буквами, где какая плитка:
+   одна буква в нескольких строках — плитка растягивается на все эти строки. */
+
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "a b e"
+    "a b e"
+    "a c e"
+    "a c f"
+    "a d f"
+    "a d f"
+    "g h i"
+    "g h j";
+  gap: 18px;
+  padding: 30px 0;
+}
+
+/* Каждой плитке — своя буква из схемы выше */
+.tile--a { grid-area: a; }
+.tile--b { grid-area: b; }
+.tile--c { grid-area: c; }
+.tile--d { grid-area: d; }
+.tile--e { grid-area: e; }
+.tile--f { grid-area: f; }
+.tile--g { grid-area: g; }
+.tile--h { grid-area: h; }
+.tile--i { grid-area: i; }
+.tile--j { grid-area: j; }
+
+/* Общий вид плитки */
+.tile {
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.tile--blue  { background: var(--blue); }
+.tile--green { background: var(--green); }
+
+/* Плитка-факт: иконка слева, текст справа */
+.tile--fact {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tile--fact i {
+  font-size: 32px;
+  color: var(--accent);
+}
+
+.tile--fact strong {
+  display: block;     /* крупная цифра на отдельной строке */
+  font-size: 22px;
+  color: var(--brown);
+}
+
+/* Плитка «Пироги»: картинка слева, текст справа */
+.tile--row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tile--row img {
+  width: 40%;
+}
+
+/* Иконки в списке «О пекарне» и в «Часах работы» */
+.checklist {
+  padding: 0;
+  list-style: none;
+}
+
+.checklist i,
+.tile--j i {
+  width: 24px;
+  color: var(--accent);
+}
+
+
+/* ===== Подвал: текст слева, три иконки справа ===== */
+
+.footer {
+  padding: 16px 0;
+  background: var(--cream);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__copy {
+  margin: 0;
+}
+
+.footer__social a {
+  display: inline-block;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;    /* равна высоте — иконка по центру по вертикали */
+  margin-left: 6px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--brown);
+  color: #fff;
+}
+
+.footer__social a:hover {
+  background: var(--accent);
+}
+
+
+/* ===== Кнопка «наверх» (показывает script.js при прокрутке) ===== */
+
+.to-top {
+  display: none;
+  position: fixed;    /* всегда в правом нижнем углу экрана */
+  right: 20px;
+  bottom: 20px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%; /* круглая */
+  background: var(--accent);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+
+/* ===== Адаптив ===== */
+
+/* Планшет (до 992 px): две колонки */
+@media (max-width: 992px) {
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "a b"
+      "a c"
+      "a d"
+      "e f"
+      "g h"
+      "i j";
+  }
+}
+
+/* Телефон (до 640 px): одна колонка, меню под кнопкой-бургером */
+@media (max-width: 640px) {
+  .nav__toggle {
+    display: block;   /* показать бургер */
+  }
+
+  .nav {
+    display: none;    /* спрятать меню… */
+    width: 100%;
+    padding-bottom: 10px;
+  }
+
+  .nav.is-open {
+    display: block;   /* …и показать, когда script.js добавит класс is-open */
+  }
+
+  .nav__list {
+    flex-direction: column;   /* пункты меню столбиком */
+    gap: 8px;
+  }
+
+  .mosaic {
+    grid-template-columns: 1fr;
+    grid-template-areas: "a" "b" "c" "d" "e" "f" "g" "h" "i" "j";
+  }
+
+  h1 { font-size: 26px; }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
